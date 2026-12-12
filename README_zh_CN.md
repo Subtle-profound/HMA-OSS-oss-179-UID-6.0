@@ -1,44 +1,20 @@
-<div align="center">
-  <h2>HMA-OSS</h2>
+# HMA-OSS UID（oss-179）
 
-  <img src="HideMyAss-OSS.svg" alt="HMA-OSS Logo" style="max-width:360px;width:60%;height:auto;">
+Fork 自 [frknkrc44/HMA-OSS](https://github.com/frknkrc44/HMA-OSS)，在其最新正式版 `oss-179`（提交 `dc74590`）基础上集成 UID 过滤。UID 功能沿用上游 [Moderate-Qi/HMA-OSS-UID](https://github.com/Moderate-Qi/HMA-OSS-UID) / [longze777/UID-](https://github.com/longze777/UID-) 的实现。
 
-  <p>
-    <a href="https://github.com/frknkrc44/HMA-OSS" style="text-decoration:none">
-      <img src="https://img.shields.io/github/stars/frknkrc44/HMA-OSS?label=Stars&logo=github">
-    </a>
-    <a href="https://github.com/frknkrc44/HMA-OSS/actions" style="text-decoration:none">
-      <img src="https://img.shields.io/github/actions/workflow/status/frknkrc44/HMA-OSS/main.yml?branch=master&logo=github">
-    </a>
-    <a href="https://github.com/frknkrc44/HMA-OSS/releases/latest" style="text-decoration:none">
-      <img src="https://img.shields.io/github/v/release/frknkrc44/HMA-OSS?label=Release">
-    </a>
-    <a href="https://github.com/frknkrc44/HMA-OSS/releases/latest" style="text-decoration:none">
-      <img src="https://img.shields.io/github/downloads/frknkrc44/HMA-OSS/total">
-    </a>
-    <a href="https://t.me/aerathfuns" style="text-decoration:none">
-      <img src="https://img.shields.io/badge/Telegram-Channel-blue.svg?logo=telegram">
-    </a>
-    <a href="https://choosealicense.com/licenses/gpl-3.0/" style="text-decoration:none">
-      <img src="https://img.shields.io/github/license/frknkrc44/HMA-OSS?label=License">
-    </a>
-  </p>
-</div>
+## 刷入
 
----
+从 [Releases](https://github.com/Subtle-profound/HMA-OSS-oss-179-UID-6.0/releases) 下载 `HMA-OSS-oss-179-UID-6.0.zip`，在已 Root 的设备（Magisk / KernelSU / SukiSU）中刷入并重启。应用列表隐藏、UID 过滤与管理器配置迁移包含在同一个刷入包内。
 
-- [English](README.md)
-- **中文（简体）**
-- [Türkçe](README_tr.md)
-- [日本語](README_ja.md)
-- [Indonesia](README_id.md)
-- [Português](README_pt.md)
-- [Français](README_fr.md)
+## 版本
 
-## 关于该模块
-虽然“检测安装的应用”是不正确的做法，但是并不是所有的与 root 相关联的插件类应用都提供了随机包名支持。这就意味着检测到安装了此类应用（如 Fake Location 、存储空间隔离）与检测到了 root 本身区别不大。（会使用检测手段的 app 可不会认为你是在“我就蹭蹭不进去”）  
-与此同时，部分“不安分”的应用会使用各种漏洞绕过系统权限来获取你的应用列表，从而对你建立用户画像。（如陈叔叔将安装了 V2Ray 的用户分为一类），或是类似于某某校园某某乐跑的软件会要求你卸载作弊软件。  
-该模块提供了一些检测方式用于测试您是否成功地隐藏了某些特定的包名，如 Magisk Manager；同时可作为 Zygisk 模块用于隐藏应用列表或特定应用，保护隐私。  
+`versionName = HMA-OSS-oss-179-UID-6.0`，`versionCode = 7304900`。
 
-## 更新日志
-[参考发布页面](https://github.com/frknkrc44/HMA-OSS/commits)  
+## 致谢与许可
+
+本仓库为 fork 作品，原项目版权与许可保持不变：
+
+- [HMA-OSS](https://github.com/frknkrc44/HMA-OSS) — AGPL-3.0，版权归 frknkrc44、Kr328、Vladimir Kozelkov 及原项目贡献者。
+- UID 组件参考 [longze777/UID-](https://github.com/longze777/UID-) 与 [Moderate-Qi/HMA-OSS-UID](https://github.com/Moderate-Qi/HMA-OSS-UID)；[AndroidVMTools](https://github.com/vova7878/AndroidVMTools) 为 MIT。
+
+详见 [LICENSE.md](LICENSE.md)、[CREDITS.md](CREDITS.md)、[NOTICE.md](NOTICE.md)、[BUILDING.md](BUILDING.md)。

@@ -2,17 +2,7 @@
 
 ## HMA-OSS-oss-179-UID-6.0
 
-基于 HMA-OSS 官方正式版 `oss-179`（提交 `dc74590144d66f1bee5ba57a274c7b6d5b396bc9`，master 分支）重新移植全部 UID 增强。
-
-- 承接 179 的 Hook 框架重构：删除 `ReturnValue`，统一 `HookData`；UID 权限补丁改用 `hookData.result = PackageManager.PERMISSION_DENIED`。
-- 承接 179 新增的 `AccountManagerHook`、`SyncManagerHook`、`PmsHookPMN`、`ProcessParamsWrapper` 与 `psp_wrappers/`。
-- `UidPolicyPublisher` 重新挂到 179 版 `HMAService` 的 9 个位置（init、writeConfig、writeConfigInt、handlePackageEvent×2、writePresetCache、reloadConfigFromFile、类尾接口实现）。
-- `PmsHookTarget33` 的 `checkUidPermission` 改用 179 的单参 `getPackagesForUidLocal(callerUid)`。
-- `ZygoteConstants` 补 `IPACKAGE_MANAGER_BASE_CLASS`。
-- 管理器的 UID 界面（UID 过滤活动页、状态页、应用详情与批量配置开关）完整保留。
-- 版本号提升为 `versionCode 7304900` / `versionName HMA-OSS-oss-179-UID-6.0`。
-- `uid-native` 原生层随 NDK r30 重编，产物 1,051,824 字节。
-- 根 `build.gradle.kts` 增加无 `.git` 环境兜底与 `local.properties` 存在性判断。
+Fork 自官方 `oss-179`（提交 `dc74590`），沿用上游 UID 过滤功能，把底包更新到最新 179 版本并重新打包。版本号提升为 `versionCode 7304900` / `versionName HMA-OSS-oss-179-UID-6.0`。
 
 ## HMA-OSS-future-cffe9e36-UID-5.0
 
