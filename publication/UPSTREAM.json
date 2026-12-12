@@ -1,0 +1,11 @@
+{
+  "project": "HMA-OSS-UID",
+  "url": "https://github.com/frknkrc44/HMA-OSS",
+  "base_commit": "dc74590144d66f1bee5ba57a274c7b6d5b396bc9",
+  "base_tag": "oss-179",
+  "local_version": "HMA-OSS-oss-179-UID-6.0",
+  "release_asset": "HMA-OSS-oss-179-UID-6.0.zip",
+  "maintainer": "Moderate-Qi",
+  "prepared": "2026-12-12",
+  "upstream_branch": "master"
+}

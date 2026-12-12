@@ -1,0 +1,9 @@
+id=hma_oss_zygisk
+name=HMA-OSS-oss-179-UID-6.0
+version=HMA-OSS-oss-179-UID-6.0
+versionCode=7304900
+minSdkVersion=29
+author=frknkrc44; local scoped UID integration
+description=System service loaded by HMA; optional scoped ARM64 UID filtering
+entrypoint=org.frknkrc44.hma_oss.zygote.ZygoteEntry
+attachNativeLibs=false

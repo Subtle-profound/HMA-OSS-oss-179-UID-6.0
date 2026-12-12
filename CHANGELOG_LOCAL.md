@@ -1,0 +1,80 @@
+# 增强更新记录
+
+## HMA-OSS-oss-179-UID-6.0
+
+基于 HMA-OSS 官方正式版 `oss-179`（提交 `dc74590144d66f1bee5ba57a274c7b6d5b396bc9`，master 分支）重新移植全部 UID 增强。
+
+- 承接 179 的 Hook 框架重构：删除 `ReturnValue`，统一 `HookData`；UID 权限补丁改用 `hookData.result = PackageManager.PERMISSION_DENIED`。
+- 承接 179 新增的 `AccountManagerHook`、`SyncManagerHook`、`PmsHookPMN`、`ProcessParamsWrapper` 与 `psp_wrappers/`。
+- `UidPolicyPublisher` 重新挂到 179 版 `HMAService` 的 9 个位置（init、writeConfig、writeConfigInt、handlePackageEvent×2、writePresetCache、reloadConfigFromFile、类尾接口实现）。
+- `PmsHookTarget33` 的 `checkUidPermission` 改用 179 的单参 `getPackagesForUidLocal(callerUid)`。
+- `ZygoteConstants` 补 `IPACKAGE_MANAGER_BASE_CLASS`。
+- 管理器的 UID 界面（UID 过滤活动页、状态页、应用详情与批量配置开关）完整保留。
+- 版本号提升为 `versionCode 7304900` / `versionName HMA-OSS-oss-179-UID-6.0`。
+- `uid-native` 原生层随 NDK r30 重编，产物 1,051,824 字节。
+- 根 `build.gradle.kts` 增加无 `.git` 环境兜底与 `local.properties` 存在性判断。
+
+## HMA-OSS-future-cffe9e36-UID-5.0
+
+基于 HMA-OSS 官方 `future` 分支最新提交 `cffe9e3691fd03f85158a86ba209b59a1dd4d004` 构建。
+
+- 应用管理页在 UID 过滤总开关开启时展示每个已启用隐藏应用的真实生效状态（`✅✅隐藏已启用，UID过滤也已启用` / `✅❌隐藏已启用，UID过滤并未启用`），关闭总开关时保持原版样式不变；且开启总开关时列表按 `✅❌`（顶部）→ `✅✅`（中间）→ 未启用隐藏（底部）分组并按应用名称排序。
+- 每个应用二级详情页及“默认隐藏配置”页在“伪装安装来源”下方新增独立 `UID过滤` 开关；支持目标应用重开即生效（不驻留进程、不需重启手机），并严格反映真实生效状态（受系统限制无法开启时弹窗 3 秒提示具体原因且不残留虚假勾选）。
+- 首次从 4.0/原版升级刷入时自动同步打开已开启应用与默认隐藏配置的 UID 过滤；“启用隐藏”从关切开时同步激活，手动关闭则永久保留独立控制权（含“默认隐藏配置”）。
+- 修复共享 UID 下未开启隐藏的伴生包误伤问题、修复 Android 15+ `checkUidPermission` 与每应用开关联动、修复新装/批量套用配置共享引用问题。
+- 设置页统计计数同步调整为真实已生成规则的应用数，与列表完全一致；应用名改为 `HMA-OSS UID`，模块激活标识更新为 `HMA-OSS-future-cffe9e36-UID-5.0`。
+
+## HMA-OSS-UID4.0-arm64
+
+- 同步 HMA-OSS 官方 future 分支 `cffe9e3691fd03f85158a86ba209b59a1dd4d004`，并更新 AndroidVMTools 子模块。
+- 保留 UID 过滤与 HMA 隐藏规则联动，补充 UID 权限查询的可见性一致性处理。
+- UID 过滤开关直接放在设置页，状态使用简短提示并显示已配置应用数。
+- 保留管理器配置迁移及刷入时的权限处理。
+- 用户已在自己的设备上实测通过。
+
+## 177-UID3.1
+
+同步上游 oss-177，保留 UID3.1、管理器迁移及刷入权限优化。
+
+## 175-UID3.1
+
+基于上游正式版 `oss-175`（`fe7a36799f040a79c666fb05b8479e69854656df`）。
+
+- 同步正式版 175 的希腊语、法语和印度尼西亚语翻译。
+- 承接此前 future 底包的运行代码，沿用 UID3.1 规则联动、默认开关与开机恢复。
+- 保留原管理器签名、配置迁移及限定当前配置路径的刷入权限提速处理。
+- 管理器、后端和 SukiSU 模块列表统一显示 `175-UID3.1`。
+
+## 5398de45-UID3.1
+
+基于上游 `5398de452582353467235fc27dadee845e5d8e13`。
+
+- 同步配置版本写回修复，保存完成后沿用当前配置版本。
+- 同步已配置系统应用的列表展示和系统服务 Hook 参数整理。
+- 适配上游隐藏规则接口，沿用 UID3.1 的规则联动、开关和开机恢复。
+- 保留原管理器签名、配置迁移及刷入权限提速处理。
+
+## 8d8116e3-UID3.1
+
+基于上游 `8d8116e300d9c89370fa2091201edc56778eef32`。
+
+### 刷入脚本优化
+
+- 权限修复集中处理配置和日志文件，刷入耗时与 UID 历史快照数量解耦。
+- 增加逐目录进度与完成提示，沿用已验证的管理器、后端和 UID3.1 引擎。
+
+- 同步官方配置目录权限修复与服务初始化处理。
+- 同步 WebView 保护残留配置清理，配置版本升级为 94。
+- 沿用 UID3.1 的规则联动、默认开启、独立开关和开机恢复。
+- 沿用管理器签名与配置迁移，提供配套 ARM64 完整刷入包。
+
+## 1eda3ef1-UID3.1
+
+基于上游 `1eda3ef11235da88eeca21860d04e8e2e18fee17`。
+
+- 将 ARM64 UID 过滤接入 HMA 作用应用与隐藏规则。
+- 增加默认开启的独立开关和开机规则恢复。
+- 封装管理器与后端刷入 ZIP，加入管理器配置备份、迁移和恢复。
+- 继承上游 1eda3ef1 的权限与应用启动兼容改动。
+
+增强维护：Moderate-Qi，2026-11-03。
