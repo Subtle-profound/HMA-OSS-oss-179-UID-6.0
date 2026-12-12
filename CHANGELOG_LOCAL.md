@@ -4,6 +4,8 @@
 
 Fork 自官方 `oss-179`（提交 `dc74590`），沿用上游 UID 过滤功能，把底包更新到最新 179 版本并重新打包。版本号提升为 `versionCode 7304900` / `versionName HMA-OSS-oss-179-UID-6.0`。
 
+致谢与许可：底包 [frknkrc44/HMA-OSS](https://github.com/frknkrc44/HMA-OSS)（AGPL-3.0）；UID 上游 [Moderate-Qi/HMA-OSS-UID](https://github.com/Moderate-Qi/HMA-OSS-UID) 与 [longze777/UID-](https://github.com/longze777/UID-)（主项目 AGPL-3.0，UID 组件 Apache-2.0，Loader MIT）。详见 LICENSE.md / CREDITS.md / NOTICE.md。
+
 ## HMA-OSS-future-cffe9e36-UID-5.0
 
 基于 HMA-OSS 官方 `future` 分支最新提交 `cffe9e3691fd03f85158a86ba209b59a1dd4d004` 构建。
